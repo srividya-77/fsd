@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Golden Fork – Food Delivery</title>
+  <link rel="stylesheet" href="/public/style.css" />
+</head>
+<body>
+
+  <!-- ── Header ────────────────────────────────────────────────────────────── -->
+  <header>
+    <div class="header-logo"><span>🍴</span> The Golden Fork</div>
+    <div class="header-info">
+      <span>📍 42 Flavour Street, Gourmet City</span>
+      <span>🕐 11 AM – 10 PM</span>
+      <span>📞 +1 (555) 123-4567</span>
+    </div>
+    <button id="cart-btn">🛒 Cart <span id="cart-count">0</span></button>
+  </header>
+
+  <!-- ── Hero ──────────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <h1>Fresh Food, Fast Delivery 🚀</h1>
+    <p>Order from our menu and get it at your door — hot and delicious.</p>
+  </section>
+
+  <!-- ── Main layout ───────────────────────────────────────────────────────── -->
+  <div class="page">
+
+    <!-- Menu section -->
+    <main class="menu-section">
+      <div class="filters">
+        <button class="filter-btn active" data-category="All">All</button>
+        <button class="filter-btn" data-category="Starters">🥗 Starters</button>
+        <button class="filter-btn" data-category="Mains">🍽️ Mains</button>
+        <button class="filter-btn" data-category="Desserts">🍰 Desserts</button>
+        <button class="filter-btn" data-category="Drinks">🥤 Drinks</button>
+      </div>
+      <div class="menu-grid" id="menu-grid">
+        <p style="color:var(--muted)">Loading menu…</p>
+      </div>
+    </main>
+
+    <!-- Cart sidebar -->
+    <aside class="cart-sidebar">
+      <h2>🛒 Your Cart</h2>
+      <ul id="cart-items">
+        <li class="cart-empty">Your cart is empty.</li>
+      </ul>
+      <hr class="cart-divider" />
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+
+      <!-- Delivery details form -->
+      <form class="order-form" onsubmit="return false;">
+        <input id="customer-name"    type="text"  placeholder="Your name *"             required />
+        <input id="customer-address" type="text"  placeholder="Delivery address *"       required />
+        <input id="customer-phone"   type="tel"   placeholder="Phone number (optional)"          />
+        <button id="place-order-btn" disabled>Place Order</button>
+      </form>
+    </aside>
+
+  </div>
+
+  <!-- ── Toast notification ─────────────────────────────────────────────────── -->
+  <div id="toast"></div>
+
+  <!-- ── Order confirmation modal ───────────────────────────────────────────── -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div id="modal-content"></div>
+      <button class="modal-btn" id="modal-close">Done</button>
+    </div>
+  </div>
+
+  <script src="/public/app.js"></script>
+</body>
+</html>
